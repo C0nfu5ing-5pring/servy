@@ -2,6 +2,7 @@ const express = require("express");
 
 const { getSystemInformation } = require("./system");
 const { checkWebsiteUporDown } = require("./monitors/websiteMoniters");
+const { checkserviceUporDown } = require("./monitors/serviceMoniter");
 
 const app = express();
 const PORT = 3000;
@@ -29,7 +30,7 @@ app.get("/api/checkwebsiteupordown", async (req, res) => {
     const statusinfor = await checkWebsiteUporDown(req.query.url);
 
     if (!statusinfor) {
-      return res.status(404).json({
+      return res.status(400).json({
         message: "can't determine whether the website is up or down",
       });
     }
@@ -38,6 +39,26 @@ app.get("/api/checkwebsiteupordown", async (req, res) => {
     console.log(error);
     return res.status(400).json({
       message: "url might be invalid",
+    });
+  }
+});
+
+app.get("/api/checkserviceupordown", async (req, res) => {
+  try {
+    const status = await checkserviceUporDown(service);
+    const service = req.query.service;
+    const allowedSservices = ["mariadb", "cloudflared"];
+
+    if (!service || !allowedSservices.includes(service)) {
+      return res.status(400).json({
+        message: "invalid service name or the service might be missing ",
+      });
+    }
+    return res.json(status);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      message: "can't determine whether the service is active or inactive",
     });
   }
 });
