@@ -1,68 +1,119 @@
 const express = require("express");
 
 const { getSystemInformation } = require("./system");
-const { checkWebsiteUporDown } = require("./monitors/websiteMoniters");
+const {
+  checkWebsiteUporDown,
+  getAllWebsites,
+  addWebsites,
+} = require("./monitors/websiteMoniters");
 const { checkserviceUporDown } = require("./monitors/serviceMoniter");
+const pool = require("./database/db.js");
 
 const app = express();
 const PORT = 3000;
+app.use(express.json());
 
 app.get("/api/systeminformation", async (req, res) => {
   try {
-    const infor = await getSystemInformation();
+    const info = await getSystemInformation();
 
-    if (!infor) {
-      return res.status(404).json({
-        message: "Can't find the information for now",
-      });
-    }
-    return res.json(infor);
+    return res.json(info);
   } catch (error) {
-    console.log(error);
-    return res
-      .status(500)
-      .json({ message: "something went wrong, can't get the information rn" });
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Unable to get system information",
+    });
   }
 });
 
 app.get("/api/checkwebsiteupordown", async (req, res) => {
   try {
-    const statusinfor = await checkWebsiteUporDown(req.query.url);
+    const url = req.query.url;
 
-    if (!statusinfor) {
+    if (!url) {
       return res.status(400).json({
-        message: "can't determine whether the website is up or down",
+        message: "Website URL is required",
       });
     }
-    return res.json(statusinfor);
+    const parsedURL = new URL(url);
+
+    if (!["http:", "https:"].includes(parsedURL.protocol)) {
+      return res.status(400).json({
+        message: "Only HTTP and HTTPS URLs are supported",
+      });
+    }
+
+    const status = await checkWebsiteUporDown(parsedURL.href);
+
+    return res.json(status);
   } catch (error) {
-    console.log(error);
+    console.error(error);
+
     return res.status(400).json({
-      message: "url might be invalid",
+      message: "Invalid URL or unable to check website",
+    });
+  }
+});
+
+app.get("/api/websites", async (req, res) => {
+  try {
+    const websites = await getAllWebsites();
+    return res.json(websites);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Unable to fetch websites",
     });
   }
 });
 
 app.get("/api/checkserviceupordown", async (req, res) => {
   try {
-    const status = await checkserviceUporDown(service);
     const service = req.query.service;
-    const allowedSservices = ["mariadb", "cloudflared"];
 
-    if (!service || !allowedSservices.includes(service)) {
+    const allowedServices = ["mariadb", "cloudflared"];
+
+    if (!service || !allowedServices.includes(service)) {
       return res.status(400).json({
-        message: "invalid service name or the service might be missing ",
+        message: "Invalid service name or service is missing",
       });
     }
+
+    const status = await checkserviceUporDown(service);
+
     return res.json(status);
   } catch (error) {
-    console.log(error);
-    res.status(500).json({
-      message: "can't determine whether the service is active or inactive",
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Unable to determine service status",
     });
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on the port number: `, PORT);
-});
+async function startServer() {
+  try {
+    const connection = await pool.getConnection();
+
+    console.log("Connected to database!");
+    connection.release();
+
+    const websiteId = await addWebsites(
+      "Solve It",
+      "https://solve-it-nine.vercel.app/",
+    );
+
+    console.log("Website added with ID:", websiteId);
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();

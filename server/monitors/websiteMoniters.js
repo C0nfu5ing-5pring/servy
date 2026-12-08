@@ -1,20 +1,20 @@
+const pool = require("../database/db.js");
+
 async function checkWebsiteUporDown(url) {
   const start = Date.now();
 
   try {
     const res = await fetch(url);
     const end = Date.now();
-    const timeTakenToRespond = end - start;
-
     return {
-      url: url,
+      url,
       status: res.ok ? "Up" : "Down",
       statusCode: res.status,
-      timeTakenToRespond: timeTakenToRespond,
+      timeTakenToRespond: end - start,
     };
   } catch (error) {
     return {
-      url: url,
+      url,
       status: "Down",
       statusCode: null,
       timeTakenToRespond: null,
@@ -23,4 +23,42 @@ async function checkWebsiteUporDown(url) {
   }
 }
 
-module.exports = { checkWebsiteUporDown };
+async function getAllWebsites() {
+  try {
+    const [rows] = await pool.query("SELECT * FROM websites");
+    return rows;
+  } catch (error) {
+    console.error("Error fetching websites:", error);
+    throw error;
+  }
+}
+
+async function addWebsites(name, url) {
+  try {
+    const [existingWebsites] = await pool.query(
+      "SELECT id FROM websites WHERE url = ? LIMIT 1",
+      [url],
+    );
+
+    if (existingWebsites.length > 0) {
+      console.log("Website already exists!");
+
+      return existingWebsites[0].id;
+    }
+    const [result] = await pool.query(
+      "INSERT INTO websites (name, url, is_active) VALUES (?, ?, ?)",
+      [name, url, true],
+    );
+
+    return result.insertId;
+  } catch (error) {
+    console.error("Error adding website:", error);
+    throw error;
+  }
+}
+
+module.exports = {
+  checkWebsiteUporDown,
+  getAllWebsites,
+  addWebsites,
+};
