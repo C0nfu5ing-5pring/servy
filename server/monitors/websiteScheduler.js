@@ -1,4 +1,4 @@
-const { checkAllWebsitess } = require("./websiteMoniters");
+const { checkAllWebsitess, saveChecks } = require("./websiteMoniters");
 
 async function startWebsiteMonitoring() {
   let isChekcing = false;
@@ -13,7 +13,11 @@ async function startWebsiteMonitoring() {
 
     try {
       const results = await checkAllWebsitess();
-      console.log(results);
+      await Promise.all(
+        results.map((result) => {
+          saveChecks(result);
+        }),
+      );
     } catch (error) {
       console.log(error.message);
     } finally {
@@ -21,7 +25,7 @@ async function startWebsiteMonitoring() {
     }
   }
   await startMonitoring();
-  setInterval(startMonitoring, 2 * 6 * 1000);
+  setInterval(startMonitoring, 2 * 60 * 1000);
 }
 
 module.exports = { startWebsiteMonitoring };

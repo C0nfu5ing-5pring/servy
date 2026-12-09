@@ -65,6 +65,7 @@ async function checkAllWebsitess() {
     for (const website of allWebsites) {
       const status = await checkWebsiteUporDown(website.url);
       results.push({
+        website_id: website.id,
         name: website.name,
         ...status,
       });
@@ -75,9 +76,28 @@ async function checkAllWebsitess() {
   }
 }
 
+async function saveChecks(result) {
+  try {
+    const [res] = await pool.query(
+      "INSERT INTO website_checks (website_id, status, status_code, response_time) VALUES (?, ?, ?, ?);",
+      [
+        result.website_id,
+        result.status,
+        result.statusCode,
+        result.timeTakenToRespond,
+      ],
+    );
+    return res.insertId;
+  } catch (error) {
+    console.log(error.message);
+    throw error;
+  }
+}
+
 module.exports = {
   checkWebsiteUporDown,
   getAllWebsites,
   addWebsites,
   checkAllWebsitess,
+  saveChecks,
 };
