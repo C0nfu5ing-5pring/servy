@@ -1,10 +1,12 @@
 const express = require("express");
+const { startWebsiteMonitoring } = require("./monitors/websiteScheduler.js");
 
 const { getSystemInformation } = require("./system");
 const {
   checkWebsiteUporDown,
   getAllWebsites,
   addWebsites,
+  checkAllWebsitess,
 } = require("./monitors/websiteMoniters");
 const { checkserviceUporDown } = require("./monitors/serviceMoniter");
 const pool = require("./database/db.js");
@@ -93,6 +95,21 @@ app.get("/api/checkserviceupordown", async (req, res) => {
   }
 });
 
+app.get("/api/checkAllwebsites", async (req, res) => {
+  try {
+    const results = await checkAllWebsitess();
+
+    if (!results) {
+      res.status(500).json({ message: "no results yet" });
+    }
+
+    res.json(results);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "couldn't get the names of the websites" });
+  }
+});
+
 async function startServer() {
   try {
     const connection = await pool.getConnection();
@@ -117,3 +134,4 @@ async function startServer() {
 }
 
 startServer();
+startWebsiteMonitoring();

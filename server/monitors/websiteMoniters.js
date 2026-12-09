@@ -57,8 +57,27 @@ async function addWebsites(name, url) {
   }
 }
 
+async function checkAllWebsitess() {
+  try {
+    const allWebsites = await getAllWebsites();
+    const results = [];
+
+    for (const website of allWebsites) {
+      const status = await checkWebsiteUporDown(website.url);
+      results.push({
+        name: website.name,
+        ...status,
+      });
+    }
+    return results;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
 module.exports = {
   checkWebsiteUporDown,
   getAllWebsites,
   addWebsites,
+  checkAllWebsitess,
 };
