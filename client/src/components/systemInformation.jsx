@@ -40,7 +40,7 @@ export default function SystemInformation() {
 
   return (
     <>
-      <div>
+      <div className="">
         <p>CPU: {usedRAM.toFixed(2)} GiB</p>
         <p>CPU Temp: {systemInfor.cpuInfo.temperature}</p>
         <p>Total RAM: {totalRAM} GiB</p>
