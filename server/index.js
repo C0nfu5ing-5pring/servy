@@ -1,5 +1,6 @@
 const express = require("express");
 const { startWebsiteMonitoring } = require("./monitors/websiteScheduler.js");
+const cors = require("cors");
 
 const { getSystemInformation } = require("./system");
 const {
@@ -7,6 +8,8 @@ const {
   getAllWebsites,
   addWebsites,
   checkAllWebsitess,
+  getSavdChecks,
+  getWebsiteStats,
 } = require("./monitors/websiteMoniters");
 const { checkserviceUporDown } = require("./monitors/serviceMoniter");
 const pool = require("./database/db.js");
@@ -14,6 +17,11 @@ const pool = require("./database/db.js");
 const app = express();
 const PORT = 3000;
 app.use(express.json());
+app.use(
+  cors({
+    origin: "http://localhost:3001",
+  }),
+);
 
 app.get("/api/systeminformation", async (req, res) => {
   try {
@@ -98,15 +106,48 @@ app.get("/api/checkserviceupordown", async (req, res) => {
 app.get("/api/checkAllwebsites", async (req, res) => {
   try {
     const results = await checkAllWebsitess();
-
-    if (!results) {
-      res.status(500).json({ message: "no results yet" });
-    }
-
-    res.json(results);
+    return res.json(results);
   } catch (error) {
     console.log(error);
-    res.status(500).json({ message: "couldn't get the names of the websites" });
+    return res
+      .status(500)
+      .json({ message: "couldn't get the names of the websites" });
+  }
+});
+
+app.get("/api/websites/:id/checks", async (req, res) => {
+  try {
+    const websiteId = Number(req.params.id);
+
+    if (!Number.isInteger(websiteId)) {
+      return res.status(400).json({
+        message: "website id is not correct. it can't contain alphabets",
+      });
+    }
+    const records = await getSavdChecks(websiteId);
+    return res.json(records);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "couldn't get the cheks rn" });
+  }
+});
+
+app.get("/api/websites/:id/stats", async (req, res) => {
+  try {
+    const websiteId = Number(req.params.id);
+
+    if (!Number.isInteger(websiteId)) {
+      return res.status(400).json({
+        message: "id is not correct",
+      });
+    }
+
+    const stats = await getWebsiteStats(websiteId);
+
+    return res.json(stats);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "unable to fetch stats rn" });
   }
 });
 
@@ -123,6 +164,7 @@ async function startServer() {
     );
 
     console.log("Website added with ID:", websiteId);
+    startWebsiteMonitoring();
 
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
@@ -134,4 +176,3 @@ async function startServer() {
 }
 
 startServer();
-startWebsiteMonitoring();
