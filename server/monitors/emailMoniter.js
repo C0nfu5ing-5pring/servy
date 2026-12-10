@@ -1,3 +1,4 @@
+const x = require("side-channel-map");
 const { sendEmailAlret } = require("../email.js");
 const maxFails = 2;
 
