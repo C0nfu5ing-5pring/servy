@@ -17,7 +17,6 @@ const pool = require("./database/db.js");
 const app = express();
 const PORT = process.env.PORT || 4000;
 app.use(express.json());
-const cors = require("cors");
 
 const allowedOrigins = [
   "http://localhost:3000",
