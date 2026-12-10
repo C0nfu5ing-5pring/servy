@@ -36,7 +36,7 @@ export default function SystemInformation({ onLastCheckedChange }) {
         }
       } finally {
         if (!cancelled) {
-          tid = setTimeout(fetchSystemInfor, 5000);
+          tid = setTimeout(fetchSystemInfor, 2 * 60 * 1000);
         }
       }
     }
@@ -292,8 +292,8 @@ export default function SystemInformation({ onLastCheckedChange }) {
                     <span
                       className={
                         service.status === "active"
-                          ? "text-green-600 font-semibold text-xl lg:text-2xl"
-                          : "text-red-600 font-semibold text-xl lg:text-2xl"
+                          ? "text-green-600 font-semibold text-lg lg:text-2xl"
+                          : "text-red-600 font-semibold text-lg lg:text-2xl"
                       }
                     >
                       {service.status}
