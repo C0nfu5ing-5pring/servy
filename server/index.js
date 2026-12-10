@@ -15,7 +15,7 @@ const { checkserviceUporDown } = require("./monitors/serviceMoniter");
 const pool = require("./database/db.js");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 4000;
 app.use(express.json());
 app.use(
   cors({
