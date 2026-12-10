@@ -74,7 +74,7 @@ export default function SystemInformation({ onLastCheckedChange }) {
       } finally {
         if (!cancelled) {
           setWebsiteLoading(false);
-          tid = setTimeout(fetchWebsites, 5000);
+          tid = setTimeout(fetchWebsites, 2 * 60 * 1000);
         }
       }
     }
@@ -112,7 +112,7 @@ export default function SystemInformation({ onLastCheckedChange }) {
       } finally {
         if (!cancelled) {
           setServiceLoading(false);
-          tid = setTimeout(fetchServices, 5000);
+          tid = setTimeout(fetchServices, 2 * 60 * 1000);
         }
       }
     }
