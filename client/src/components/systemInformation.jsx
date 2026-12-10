@@ -5,7 +5,7 @@ import { getSystemInformation } from "../../lib/api";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-export default function SystemInformation() {
+export default function SystemInformation({ onLastCheckedChange }) {
   const [systemInfor, setSystemInfor] = useState(null);
   const [error, setError] = useState(null);
 
@@ -28,6 +28,7 @@ export default function SystemInformation() {
         if (!cancelled) {
           setSystemInfor(data);
           setError(null);
+          onLastCheckedChange(Date.now());
         }
       } catch (error) {
         if (!cancelled) {
