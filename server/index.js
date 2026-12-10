@@ -162,7 +162,7 @@ async function startServer() {
 
     const websiteId = await addWebsites(
       "Solve It",
-      "https://solve-it-nine.vercel.app/",
+      "https://servy-ruby.vercel.app/",
     );
 
     console.log("Website added with ID:", websiteId);

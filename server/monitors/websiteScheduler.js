@@ -1,27 +1,30 @@
 const { checkAllWebsitess, saveChecks } = require("./websiteMoniters");
+const { monitorWebsiteAlert } = require("./emailMonitor");
 
 async function startWebsiteMonitoring() {
-  let isChekcing = false;
+  let isChecking = false;
 
   async function startMonitoring() {
-    if (isChekcing) {
-      console.log("prev monitoring is still up");
+    if (isChecking) {
+      console.log("Previous monitoring is still running");
       return;
     }
 
-    isChekcing = true;
+    isChecking = true;
 
     try {
       const results = await checkAllWebsitess();
       await Promise.all(
-        results.map((result) => {
-          saveChecks(result);
+        results.map(async (result) => {
+          await saveChecks(result);
+
+          await monitorWebsiteAlert(result.name, result.status === "Up");
         }),
       );
     } catch (error) {
-      console.log(error.message);
+      console.log("Monitoring error:", error.message);
     } finally {
-      isChekcing = false;
+      isChecking = false;
     }
   }
   await startMonitoring();
