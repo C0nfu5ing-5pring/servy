@@ -79,21 +79,15 @@ app.get("/api/websites", async (req, res) => {
   }
 });
 
-app.get("/api/checkserviceupordown", async (req, res) => {
+app.get("/api/services", async (req, res) => {
+  const services = ["mariadb", "cloudflared"];
+
   try {
-    const service = req.query.service;
+    const results = await Promise.all(
+      services.map((service) => checkserviceUporDown(service)),
+    );
 
-    const allowedServices = ["mariadb", "cloudflared"];
-
-    if (!service || !allowedServices.includes(service)) {
-      return res.status(400).json({
-        message: "Invalid service name or service is missing",
-      });
-    }
-
-    const status = await checkserviceUporDown(service);
-
-    return res.json(status);
+    return res.json(results);
   } catch (error) {
     console.error(error);
 
