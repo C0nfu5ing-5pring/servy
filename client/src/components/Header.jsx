@@ -8,12 +8,14 @@ const Header = ({ lastChecked }) => {
     : "wait...";
 
   return (
-    <div className="h-20 md:h-21 w-full p-5 bg-gray-900 flex justify-between items-center">
+    <div className="h-20 md:h-21 w-full p-10 flex justify-between gap-10  items-center">
       <div>
         <h1 className="text-5xl md:text-6xl">Servy</h1>
       </div>
       <div>
-        <h1>Last updated: {formated.toUpperCase()} IST</h1>
+        <h1 className="text-xs lg:text-base">
+          Last updated: {formated.toUpperCase()} IST
+        </h1>
       </div>
     </div>
   );
