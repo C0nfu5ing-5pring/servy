@@ -1,4 +1,3 @@
-module.exports = { monitorWebsiteAlert };
 const { sendEmailAlret } = require("../email.js");
 const maxFails = 2;
 
