@@ -17,9 +17,18 @@ const pool = require("./database/db.js");
 const app = express();
 const PORT = process.env.PORT || 4000;
 app.use(express.json());
+const cors = require("cors");
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  "https://servy-ruby.vercel.app",
+];
+
 app.use(
   cors({
-    origin: "http://localhost:3001",
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE"],
   }),
 );
 
