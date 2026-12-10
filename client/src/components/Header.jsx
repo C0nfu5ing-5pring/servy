@@ -1,8 +1,8 @@
 const Header = () => {
   return (
-    <div className="h-30 p-5 bg-red-200">
+    <div className="h-20 md:h-21 w-full p-5 bg-gray-900 flex justify-start items-center">
       <div>
-        hi this should have a red bg but it doesn't!!!!!!!!!!!!!!!!!!!!!
+        <h1 className="text-5xl md:text-6xl">Servy</h1>
       </div>
     </div>
   );
