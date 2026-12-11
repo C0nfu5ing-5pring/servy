@@ -1,5 +1,5 @@
 const { checkAllWebsitess, saveChecks } = require("./websiteMoniters");
-const { monitorWebsiteAlert } = require("./emailMonitor");
+const { monitorWebsiteAlert } = require("./emailMoniter");
 
 async function startWebsiteMonitoring() {
   let isChecking = false;
@@ -21,6 +21,7 @@ async function startWebsiteMonitoring() {
           await monitorWebsiteAlert(result.name, result.status === "Up");
         }),
       );
+      l;
     } catch (error) {
       console.log("Monitoring error:", error.message);
     } finally {
