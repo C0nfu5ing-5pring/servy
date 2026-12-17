@@ -17,12 +17,12 @@ Servy is my raspberry pi's and my website dashboard. It shows the temperature, m
 
 ## APIs
 
-- [/api/checkAllwebsites](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/checkAllwebsites) --> checks all the websites' id, name, url, status,statusCode and respond time
-- [/api/systemInformation](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/systemInformation) --> gives RPI5 system information like CPU Information which gives temperage and usage in bits, memory information which gives total, used, free and used memory and storage information which gives filesystem, mount, total, used, available strage
-- [/api/checkwebsiteupordown](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/checkwebsiteupordown?url=https://servy-ruby.vercel.app) --> returns status, statusCode, time taken to respond, name and url of a particular website
-- [/api/services](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/services) --> returns details of all the services like service name and it's satus
-- [/api/websites/:id/stats](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/websites/4/stats) --> returns stats for a particular website like total checks, successfull checks, failed checks, uptime percentage and average response time
-- [/api/websites/:id/checks](https://citysearch-mysql-subsidiary-viewed.trycloudflare.com/api/websites/4/checks) --> returns the details of each check like the id, name, url, status, status code, response time and last checked at details
+- [/api/checkAllwebsites](https://societies-blank-balance-exhibit.trycloudflare.com/api/checkAllwebsites) --> checks all the websites' id, name, url, status,statusCode and respond time
+- [/api/systemInformation](https://societies-blank-balance-exhibit.trycloudflare.com/api/systemInformation) --> gives RPI5 system information like CPU Information which gives temperage and usage in bits, memory information which gives total, used, free and used memory and storage information which gives filesystem, mount, total, used, available strage
+- [/api/checkwebsiteupordown](https://societies-blank-balance-exhibit.trycloudflare.com/api/checkwebsiteupordown?url=https://servy-ruby.vercel.app) --> returns status, statusCode, time taken to respond, name and url of a particular website
+- [/api/services](https://societies-blank-balance-exhibit.trycloudflare.com/api/services) --> returns details of all the services like service name and it's satus
+- [/api/websites/:id/stats](https://societies-blank-balance-exhibit.trycloudflare.com/api/websites/4/stats) --> returns stats for a particular website like total checks, successfull checks, failed checks, uptime percentage and average response time
+- [/api/websites/:id/checks](https://societies-blank-balance-exhibit.trycloudflare.com/api/websites/4/checks) --> returns the details of each check like the id, name, url, status, status code, response time and last checked at details
 
 ## Tech Stack
 
