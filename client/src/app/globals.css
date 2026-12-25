@@ -3,9 +3,15 @@
 @font-face {
   font-family: ztn;
   src: url("../../public/fonts/ZTNature-Black.ttf");
+  font-display: swap;
 }
+
+:root {
+  color-scheme: dark;
+}
+
 body {
-  background-color: #f5f5f5;
-  color: #ff5a5f;
-  font-family: ztn;
+  background-color: #1d2021;
+  color: #ebdbb2;
+  font-family: ztn, sans-serif;
 }
